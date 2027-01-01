@@ -1,14 +1,87 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18"><title>SUHAIL AI — Your personal AI workspace</title>
-<style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#172033;--line:#263248;--text:#f4f7ff;--muted:#9ba9bf;--accent:#8b7cff;--cyan:#50d6e8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c2450 0,transparent 35%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}.layout{display:flex;min-height:100vh}.side{width:245px;padding:26px 18px;border-right:1px solid var(--line);background:#0b1120}.brand{font-size:22px;font-weight:850;letter-spacing:.5px;margin:5px 8px 34px}.brand span{color:var(--accent)}.nav{display:grid;gap:7px}.nav button,.tool{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:12px;border-radius:11px;cursor:pointer;font:inherit}.nav button.active,.nav button:hover{background:var(--panel2);border-color:var(--line);color:white}.side small{display:block;color:#708099;line-height:1.6;margin:30px 8px}.main{flex:1;padding:34px;max-width:1200px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}.hero{padding:38px 0 26px}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:1.8px;font-size:11px}.hero h1{font-size:clamp(32px,5vw,52px);margin:12px 0}.hero p{color:var(--muted);max-width:650px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tool{background:linear-gradient(145deg,#151f33,#101727);border:1px solid var(--line);padding:19px;min-height:125px;transition:.2s}.tool:hover{transform:translateY(-2px);border-color:#7569e8}.tool b{display:block;color:white;margin:10px 0 5px}.tool span{font-size:24px}.tool p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.workspace{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}.workspace h2{margin:0 0 8px}.workspace p{color:var(--muted);font-size:13px}.workspace textarea{width:100%;min-height:150px;background:#0b1220;color:white;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{background:var(--accent);border:0;color:white;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}.actions button.secondary{background:#253149}.notice{color:#f5d58b!important;margin-top:14px}.footer{color:#718099;font-size:12px;margin:25px 0}@media(max-width:800px){.side{width:190px}.main{padding:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){.layout{display:block}.side{width:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px}.brand{margin:5px 8px 12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.side small{display:none}.main{padding:18px}.grid{grid-template-columns:1fr 1fr}.hero{padding-top:28px}}
-</style></head>
-<body><div class="layout"><aside class="side"><div class="brand">SUHAIL <span>AI</span></div><nav class="nav"><button class="active" data-tool="AI Assistant">✦ AI Assistant</button><button data-tool="Writing Assistant">✎ Writing</button><button data-tool="Excel & Sheets Helper">▦ Excel & Sheets</button><button data-tool="Resume Builder">▤ Resume</button><button data-tool="Summarizer">≡ Summarizer</button><button data-tool="Translator">文 Translator</button><button data-tool="Grammar Checker">✓ Grammar</button><button data-tool="Interview Coach">♙ Interview Coach</button><button data-tool="Idea Generator">✧ Ideas</button></nav><small>Your personal workspace<br>Independent open-source AI project</small></aside>
-<main class="main"><div class="top"><div class="pill">PERSONAL AI WORKSPACE</div><div class="pill">SUHAIL AI · Preview</div></div><section class="hero"><div class="eyebrow">ONE WORKSPACE. MANY POSSIBILITIES.</div><h1>Your ideas, <span style="color:var(--accent)">powered by AI.</span></h1><p>Welcome to SUHAIL AI — a personal workspace for writing, spreadsheets, resumes, learning and everyday productivity.</p></section>
-<section class="grid"><button class="tool" data-tool="AI Assistant"><span>✦</span><b>AI Assistant</b><p>Ask questions and explore ideas.</p></button><button class="tool" data-tool="Writing Assistant"><span>✎</span><b>Writing Assistant</b><p>Draft emails, messages and content.</p></button><button class="tool" data-tool="Excel & Sheets Helper"><span>▦</span><b>Excel & Sheets</b><p>Get help with formulas and data.</p></button><button class="tool" data-tool="Resume Builder"><span>▤</span><b>Resume Builder</b><p>Improve your resume and experience.</p></button><button class="tool" data-tool="Summarizer"><span>≡</span><b>Summarizer</b><p>Turn long text into key points.</p></button><button class="tool" data-tool="Translator"><span>文</span><b>Translator</b><p>Translate text between languages.</p></button><button class="tool" data-tool="Grammar Checker"><span>✓</span><b>Grammar Checker</b><p>Polish grammar and clarity.</p></button><button class="tool" data-tool="Interview Coach"><span>♙</span><b>Interview Coach</b><p>Prepare for interviews and practice.</p></button><button class="tool" data-tool="Idea Generator"><span>✧</span><b>Idea Generator</b><p>Brainstorm plans and fresh ideas.</p></button></section>
-<section class="workspace"><h2 id="toolTitle">AI Assistant</h2><p id="toolDesc">Choose a tool and enter your text below.</p><textarea id="prompt" placeholder="Type your question or paste your text here..."></textarea><div class="actions"><button id="run">Get started</button><button class="secondary" id="clear">Clear</button></div><p class="notice" id="status">Preview mode: the website interface is ready. Connect an AI backend to enable generated responses.</p></section><div class="footer">SUHAIL AI · Independent project · No ChatGPT/OpenAI integration</div></main></div>
 <script>
-const descriptions={'AI Assistant':'Ask a question or describe what you need help with.','Writing Assistant':'Describe the email, message or content you want to write.','Excel & Sheets Helper':'Paste your data or explain the formula you need.','Resume Builder':'Paste your experience and the role you are targeting.','Summarizer':'Paste the text you want summarized.','Translator':'Paste text and mention the language you want.','Grammar Checker':'Paste text you want checked and improved.','Interview Coach':'Enter the job role and a question you want to practice.','Idea Generator':'Describe the topic you want ideas for.'};let selected='AI Assistant';function choose(name){selected=name;document.getElementById('toolTitle').textContent=name;document.getElementById('toolDesc').textContent=descriptions[name]||'';document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===name));document.getElementById('status').textContent='Preview mode: connect an AI backend to enable '+name+' responses.'}document.querySelectorAll('[data-tool]').forEach(x=>x.addEventListener('click',()=>choose(x.dataset.tool)));document.getElementById('clear').onclick=()=>{document.getElementById('prompt').value='';document.getElementById('status').textContent='Ready.'};document.getElementById('run').onclick=()=>{document.getElementById('status').textContent='The '+selected+' interface is ready, but AI responses are not connected yet. A separate AI engine/backend is required.'};
-</script></body></html>
+const descriptions = {
+  'AI Assistant':'Ask a question or describe what you need help with.',
+  'Writing Assistant':'Describe the email, message or content you want to write.',
+  'Excel & Sheets Helper':'Paste your data or explain the formula you need.',
+  'Resume Builder':'Paste your experience and the role you are targeting.',
+  'Summarizer':'Paste the text you want summarized.',
+  'Translator':'Paste text and mention the language you want.',
+  'Grammar Checker':'Paste text you want checked and improved.',
+  'Interview Coach':'Enter the job role and a question you want to practice.',
+  'Idea Generator':'Describe the topic you want ideas for.'
+};
+
+let selected = 'AI Assistant';
+
+function choose(name) {
+  selected = name;
+  document.getElementById('toolTitle').textContent = name;
+  document.getElementById('toolDesc').textContent = descriptions[name] || '';
+  document.querySelectorAll('[data-tool]').forEach(x =>
+    x.classList.toggle('active', x.dataset.tool === name)
+  );
+  document.getElementById('status').textContent = 'Ready. Ask SUHAIL AI anything.';
+}
+
+document.querySelectorAll('[data-tool]').forEach(x =>
+  x.addEventListener('click', () => choose(x.dataset.tool))
+);
+
+document.getElementById('clear').onclick = () => {
+  document.getElementById('prompt').value = '';
+  document.getElementById('status').textContent = 'Ready.';
+};
+
+document.getElementById('run').onclick = async () => {
+  const input = document.getElementById('prompt');
+  const status = document.getElementById('status');
+  const button = document.getElementById('run');
+  const message = input.value.trim();
+
+  if (!message) {
+    status.textContent = 'Please enter a message first.';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Thinking...';
+  status.textContent = 'SUHAIL AI is preparing your answer...';
+
+  const instructions = {
+    'AI Assistant': 'Answer helpfully and accurately.',
+    'Writing Assistant': 'Help write polished, clear content.',
+    'Excel & Sheets Helper': 'Help with Excel and Google Sheets formulas and data.',
+    'Resume Builder': 'Help create professional resumes.',
+    'Summarizer': 'Summarize the supplied content into key points.',
+    'Translator': 'Translate the supplied text into the requested language.',
+    'Grammar Checker': 'Correct grammar and improve clarity while preserving meaning.',
+    'Interview Coach': 'Act as an interview coach. Give practical answers and feedback.',
+    'Idea Generator': 'Generate creative and practical ideas.'
+  };
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'You are SUHAIL AI. ' +
+          (instructions[selected] || '') +
+          '\n\nUser request: ' + message
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'AI request failed.');
+    }
+
+    status.textContent = data.reply || 'No answer received.';
+  } catch (error) {
+    status.textContent = 'Error: ' + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Get started';
+  }
+};
+</script>
