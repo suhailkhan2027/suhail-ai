@@ -1,199 +1,799 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d18">
-<title>SUHAIL AI — Your personal AI workspace</title>
+<title>SUHAIL AI</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#172033;--line:#263248;--text:#f4f7ff;--muted:#9ba9bf;--accent:#8b7cff;--cyan:#50d6e8}
+:root{
+  color-scheme:dark;
+  --bg:#090d18;
+  --sidebar:#0c1220;
+  --panel:#111a2a;
+  --panel2:#19243a;
+  --line:#26334b;
+  --text:#f4f7ff;
+  --muted:#9ba9bf;
+  --accent:#8b7cff;
+  --cyan:#50d6e8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 80% 0%,#1c2450 0,transparent 35%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}
-.layout{display:flex;min-height:100vh}
-.side{width:245px;padding:26px 18px;border-right:1px solid var(--line);background:#0b1120}
-.brand{font-size:22px;font-weight:850;letter-spacing:.5px;margin:5px 8px 34px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px Inter,system-ui,Arial,sans-serif;
+}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;height:100dvh;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{
+  width:275px;
+  flex-shrink:0;
+  background:var(--sidebar);
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  padding:17px 13px;
+}
+.brand{
+  font-size:23px;
+  font-weight:850;
+  letter-spacing:.5px;
+  padding:8px 10px 20px;
+}
 .brand span{color:var(--accent)}
-.nav{display:grid;gap:7px}
-.nav button,.tool{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;padding:12px;border-radius:11px;cursor:pointer;font:inherit}
-.nav button.active,.nav button:hover{background:var(--panel2);border-color:var(--line);color:white}
-.side small{display:block;color:#708099;line-height:1.6;margin:30px 8px}
-.main{flex:1;padding:34px;max-width:1200px;margin:auto;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}
-.hero{padding:38px 0 26px}
-.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:1.8px;font-size:11px}
-.hero h1{font-size:clamp(32px,5vw,52px);margin:12px 0}
-.hero p{color:var(--muted);max-width:650px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tool{background:linear-gradient(145deg,#151f33,#101727);border:1px solid var(--line);padding:19px;min-height:125px;transition:.2s}
-.tool:hover{transform:translateY(-2px);border-color:#7569e8}
-.tool b{display:block;color:white;margin:10px 0 5px}
-.tool span{font-size:24px}
-.tool p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.workspace{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}
-.workspace h2{margin:0 0 8px}
-.workspace p{color:var(--muted);font-size:13px}
-.workspace textarea{width:100%;min-height:150px;background:#0b1220;color:white;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;resize:vertical}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.actions button{background:var(--accent);border:0;color:white;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}
-.actions button.secondary{background:#253149}
-.actions button:disabled{opacity:.6;cursor:wait}
-.notice{color:#f5d58b!important;margin-top:14px;white-space:pre-wrap;line-height:1.6}
-.footer{color:#718099;font-size:12px;margin:25px 0}
-@media(max-width:800px){.side{width:190px}.main{padding:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:570px){.layout{display:block}.side{width:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px}.brand{margin:5px 8px 12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.side small{display:none}.main{padding:18px}.grid{grid-template-columns:1fr 1fr}.hero{padding-top:28px}}
+.new-chat{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:white;
+  border-radius:11px;
+  text-align:left;
+  margin-bottom:20px;
+}
+.new-chat:hover,.tool:hover,.history-item:hover{
+  background:var(--panel2);
+}
+.section-label{
+  color:#718099;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  padding:8px 10px;
+}
+.tools{
+  display:grid;
+  gap:4px;
+}
+.tool{
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  border-radius:9px;
+  padding:10px;
+  text-align:left;
+  font-size:13px;
+}
+.tool.active{
+  background:#202744;
+  border-color:#393c69;
+  color:white;
+}
+.tool .symbol{
+  display:inline-block;
+  width:27px;
+  font-size:16px;
+}
+.history-section{
+  margin-top:17px;
+  min-height:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.history-list{
+  overflow-y:auto;
+  min-height:0;
+}
+.history-item{
+  width:100%;
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  padding:10px;
+  text-align:left;
+  border-radius:8px;
+  font-size:13px;
+}
+.history-item.active{
+  background:var(--panel2);
+  color:white;
+}
+.sidebar-bottom{
+  border-top:1px solid var(--line);
+  padding:13px 9px 3px;
+  color:#8290a8;
+  font-size:12px;
+}
+
+/* MAIN CHAT */
+.main{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+.topbar{
+  height:62px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  flex-shrink:0;
+}
+.top-title{font-weight:700}
+.status-pill{
+  color:#8fe0c2;
+  font-size:12px;
+  border:1px solid #285044;
+  background:#122820;
+  border-radius:30px;
+  padding:7px 11px;
+}
+.chat-area{
+  flex:1;
+  overflow-y:auto;
+  padding:35px 20px 25px;
+}
+.chat-inner{
+  max-width:820px;
+  margin:0 auto;
+  width:100%;
+}
+.welcome{
+  min-height:55vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+.logo-icon{
+  width:62px;
+  height:62px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#8b7cff,#4c9cda);
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  margin-bottom:20px;
+  box-shadow:0 10px 40px #6557c933;
+}
+.welcome h1{
+  font-size:clamp(27px,4vw,38px);
+  margin:0 0 12px;
+}
+.welcome h1 span{color:var(--accent)}
+.welcome p{
+  color:var(--muted);
+  line-height:1.7;
+  max-width:480px;
+}
+.suggestions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  width:min(100%,580px);
+  margin-top:24px;
+}
+.suggestion{
+  text-align:left;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--muted);
+  border-radius:12px;
+  padding:13px;
+  font-size:13px;
+}
+.suggestion:hover{border-color:var(--accent);color:white}
+
+/* MESSAGES */
+.messages{
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+  padding-bottom:20px;
+}
+.message{
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+}
+.message.user{justify-content:flex-end}
+.avatar{
+  width:32px;
+  height:32px;
+  flex-shrink:0;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:#292548;
+  color:#c7bfff;
+  font-weight:800;
+  font-size:13px;
+}
+.message.user .avatar{
+  order:2;
+  background:#24334c;
+  color:#b9d9ff;
+}
+.bubble{
+  max-width:min(85%,700px);
+  padding:13px 16px;
+  border-radius:14px;
+  line-height:1.75;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.message.assistant .bubble{
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+.message.user .bubble{
+  background:#282747;
+  border:1px solid #41406c;
+}
+.message.typing .bubble{color:var(--muted)}
+.message-tools{
+  display:flex;
+  gap:10px;
+  margin-top:7px;
+}
+.copy-btn{
+  border:0;
+  background:transparent;
+  color:#8492a9;
+  font-size:12px;
+  padding:4px;
+}
+.copy-btn:hover{color:white}
+
+/* COMPOSER */
+.composer-wrap{
+  padding:12px 20px 20px;
+  flex-shrink:0;
+}
+.composer-inner{
+  max-width:820px;
+  margin:auto;
+}
+.composer{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  background:#141e30;
+  border:1px solid #34425b;
+  border-radius:18px;
+  padding:11px 12px;
+  box-shadow:0 8px 30px #0003;
+}
+.composer:focus-within{border-color:#7468d8}
+#prompt{
+  flex:1;
+  min-width:0;
+  max-height:180px;
+  min-height:42px;
+  resize:none;
+  outline:none;
+  border:0;
+  background:transparent;
+  color:white;
+  padding:10px 4px;
+  line-height:1.5;
+}
+#prompt::placeholder{color:#7f8ca4}
+.send{
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  border:0;
+  border-radius:12px;
+  background:var(--accent);
+  color:white;
+  font-size:19px;
+  font-weight:800;
+}
+.send:disabled{opacity:.5;cursor:wait}
+.composer-note{
+  text-align:center;
+  font-size:11px;
+  color:#738199;
+  margin-top:10px;
+}
+.mobile-menu{display:none}
+.empty-history{
+  color:#78869d;
+  font-size:12px;
+  padding:10px;
+}
+.error-text{color:#ffb0a8}
+
+/* MOBILE */
+@media(max-width:700px){
+  .sidebar{
+    position:fixed;
+    z-index:10;
+    left:-290px;
+    top:0;
+    bottom:0;
+    transition:left .2s;
+    box-shadow:10px 0 35px #0008;
+  }
+  .sidebar.open{left:0}
+  .mobile-menu{
+    display:block;
+    background:transparent;
+    border:0;
+    color:white;
+    font-size:22px;
+    margin-right:12px;
+  }
+  .topbar{padding:0 13px}
+  .chat-area{padding:22px 13px}
+  .composer-wrap{padding:8px 12px 13px}
+  .suggestions{grid-template-columns:1fr}
+  .bubble{max-width:90%;font-size:14px}
+  .welcome{min-height:48vh}
+}
 </style>
 </head>
 <body>
-<div class="layout">
-<aside class="side">
-<div class="brand">SUHAIL <span>AI</span></div>
-<nav class="nav">
-<button class="active" data-tool="AI Assistant">✦ AI Assistant</button>
-<button data-tool="Writing Assistant">✎ Writing</button>
-<button data-tool="Excel & Sheets Helper">▦ Excel & Sheets</button>
-<button data-tool="Resume Builder">▤ Resume</button>
-<button data-tool="Summarizer">≡ Summarizer</button>
-<button data-tool="Translator">文 Translator</button>
-<button data-tool="Grammar Checker">✓ Grammar</button>
-<button data-tool="Interview Coach">♙ Interview Coach</button>
-<button data-tool="Idea Generator">✧ Ideas</button>
-</nav>
-<small>Your personal workspace<br>Independent open-source AI project</small>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">SUHAIL <span>AI</span></div>
+
+  <button class="new-chat" id="newChat">＋ &nbsp; New Chat</button>
+
+  <div class="section-label">AI TOOLS</div>
+  <div class="tools" id="tools">
+    <button class="tool active" data-tool="AI Assistant"><span class="symbol">✦</span>AI Assistant</button>
+    <button class="tool" data-tool="Writing Assistant"><span class="symbol">✎</span>Writing Assistant</button>
+    <button class="tool" data-tool="Excel & Sheets Helper"><span class="symbol">▦</span>Excel & Sheets</button>
+    <button class="tool" data-tool="Resume Builder"><span class="symbol">▤</span>Resume Builder</button>
+    <button class="tool" data-tool="Summarizer"><span class="symbol">≡</span>Summarizer</button>
+    <button class="tool" data-tool="Translator"><span class="symbol">文</span>Translator</button>
+    <button class="tool" data-tool="Grammar Checker"><span class="symbol">✓</span>Grammar Checker</button>
+    <button class="tool" data-tool="Interview Coach"><span class="symbol">♙</span>Interview Coach</button>
+    <button class="tool" data-tool="Idea Generator"><span class="symbol">✧</span>Idea Generator</button>
+  </div>
+
+  <div class="history-section">
+    <div class="section-label">CHAT HISTORY</div>
+    <div class="history-list" id="historyList">
+      <div class="empty-history">Your conversations will appear here.</div>
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">SUHAIL AI · Personal AI Workspace</div>
 </aside>
 
 <main class="main">
-<div class="top">
-<div class="pill">PERSONAL AI WORKSPACE</div>
-<div class="pill">SUHAIL AI · AI Enabled</div>
-</div>
+  <header class="topbar">
+    <div style="display:flex;align-items:center">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div class="top-title" id="currentTool">✦ AI Assistant</div>
+    </div>
+    <div class="status-pill">● AI Connected</div>
+  </header>
 
-<section class="hero">
-<div class="eyebrow">ONE WORKSPACE. MANY POSSIBILITIES.</div>
-<h1>Your ideas, <span style="color:var(--accent)">powered by AI.</span></h1>
-<p>Welcome to SUHAIL AI — a personal workspace for writing, spreadsheets, resumes, learning and everyday productivity.</p>
-</section>
+  <section class="chat-area" id="chatArea">
+    <div class="chat-inner">
+      <div class="welcome" id="welcome">
+        <div class="logo-icon">✦</div>
+        <h1>Welcome to <span>SUHAIL AI</span></h1>
+        <p>Your personal AI workspace. Ask questions, write content, solve problems and explore new ideas.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Explain customer service in simple English.">✦ Explain something to me</button>
+          <button class="suggestion" data-prompt="Write a professional email to my manager.">✎ Help me write an email</button>
+          <button class="suggestion" data-prompt="Give me useful Excel formulas with examples.">▦ Help me with Excel</button>
+          <button class="suggestion" data-prompt="Help me prepare for a team leader interview.">♙ Prepare me for an interview</button>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </div>
+  </section>
 
-<section class="grid">
-<button class="tool" data-tool="AI Assistant"><span>✦</span><b>AI Assistant</b><p>Ask questions and explore ideas.</p></button>
-<button class="tool" data-tool="Writing Assistant"><span>✎</span><b>Writing Assistant</b><p>Draft emails, messages and content.</p></button>
-<button class="tool" data-tool="Excel & Sheets Helper"><span>▦</span><b>Excel & Sheets</b><p>Get help with formulas and data.</p></button>
-<button class="tool" data-tool="Resume Builder"><span>▤</span><b>Resume Builder</b><p>Improve your resume and experience.</p></button>
-<button class="tool" data-tool="Summarizer"><span>≡</span><b>Summarizer</b><p>Turn long text into key points.</p></button>
-<button class="tool" data-tool="Translator"><span>文</span><b>Translator</b><p>Translate text between languages.</p></button>
-<button class="tool" data-tool="Grammar Checker"><span>✓</span><b>Grammar Checker</b><p>Polish grammar and clarity.</p></button>
-<button class="tool" data-tool="Interview Coach"><span>♙</span><b>Interview Coach</b><p>Prepare for interviews and practice.</p></button>
-<button class="tool" data-tool="Idea Generator"><span>✧</span><b>Idea Generator</b><p>Brainstorm plans and fresh ideas.</p></button>
-</section>
-
-<section class="workspace">
-<h2 id="toolTitle">AI Assistant</h2>
-<p id="toolDesc">Choose a tool and enter your text below.</p>
-<textarea id="prompt" placeholder="Type your question or paste your text here..."></textarea>
-<div class="actions">
-<button id="run">Get started</button>
-<button class="secondary" id="clear">Clear</button>
-</div>
-<p class="notice" id="status">Ready. Ask SUHAIL AI anything.</p>
-</section>
-
-<div class="footer">SUHAIL AI · Independent project · Cloud AI connection</div>
+  <footer class="composer-wrap">
+    <div class="composer-inner">
+      <div class="composer">
+        <textarea id="prompt" rows="1" placeholder="Message SUHAIL AI..."></textarea>
+        <button class="send" id="send" title="Send message">↑</button>
+      </div>
+      <div class="composer-note">SUHAIL AI can make mistakes. Check important information.</div>
+    </div>
+  </footer>
 </main>
 </div>
 
 <script>
-const descriptions = {
-  'AI Assistant': 'Ask anything and get helpful answers.',
-  'Writing Assistant': 'Create emails, messages and content.',
-  'Excel & Sheets Helper': 'Get help with formulas and spreadsheets.',
-  'Resume Builder': 'Build and improve your resume.',
-  'Summarizer': 'Summarize long text into key points.',
-  'Translator': 'Translate text into another language.',
-  'Grammar Checker': 'Correct grammar and improve writing.',
-  'Interview Coach': 'Practice interview questions and answers.',
-  'Idea Generator': 'Generate creative ideas and plans.'
+const STORAGE_KEY = 'suhail_ai_conversations_v1';
+
+const toolInstructions = {
+  'AI Assistant':'Answer helpfully, clearly and accurately.',
+  'Writing Assistant':'Help create polished emails, messages and professional content.',
+  'Excel & Sheets Helper':'Help with Excel and Google Sheets formulas, functions and data.',
+  'Resume Builder':'Help create and improve professional resumes.',
+  'Summarizer':'Summarize supplied text into useful key points.',
+  'Translator':'Translate the supplied text into the language requested.',
+  'Grammar Checker':'Correct grammar, spelling and clarity while preserving meaning.',
+  'Interview Coach':'Act as an interview coach. Give practical answers, examples and feedback.',
+  'Idea Generator':'Generate creative, useful and practical ideas.'
 };
 
-const instructions = {
-  'AI Assistant': 'Answer helpfully and accurately.',
-  'Writing Assistant': 'Help write polished, professional content.',
-  'Excel & Sheets Helper': 'Help with Excel and Google Sheets formulas, functions and data.',
-  'Resume Builder': 'Help create a professional resume with strong achievements and clear formatting.',
-  'Summarizer': 'Summarize the supplied text into clear and useful key points.',
-  'Translator': 'Translate the supplied text into the language requested by the user.',
-  'Grammar Checker': 'Correct grammar, spelling and clarity while preserving the original meaning.',
-  'Interview Coach': 'Act as an interview coach. Give practical answers, examples and feedback.',
-  'Idea Generator': 'Generate creative, useful and practical ideas.'
-};
+let conversations = loadConversations();
+let currentId = null;
+let selectedTool = 'AI Assistant';
+let busy = false;
 
-let selected = 'AI Assistant';
+const $ = id => document.getElementById(id);
 
-function choose(name) {
-  selected = name;
-  document.getElementById('toolTitle').textContent = name;
-  document.getElementById('toolDesc').textContent = descriptions[name] || '';
-  document.querySelectorAll('[data-tool]').forEach(button => {
-    button.classList.toggle('active', button.dataset.tool === name);
-  });
-  document.getElementById('status').textContent = 'Ready. Ask SUHAIL AI anything.';
+function loadConversations(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    return Array.isArray(saved) ? saved : [];
+  }catch(e){return []}
 }
 
-document.querySelectorAll('[data-tool]').forEach(button => {
-  button.addEventListener('click', () => choose(button.dataset.tool));
-});
+function saveConversations(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations));
+  }catch(e){
+    console.warn('Could not save chat history.',e);
+  }
+}
 
-document.getElementById('clear').onclick = () => {
-  document.getElementById('prompt').value = '';
-  document.getElementById('status').textContent = 'Ready.';
-};
+function makeId(){
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
 
-document.getElementById('run').onclick = async () => {
-  const input = document.getElementById('prompt');
-  const status = document.getElementById('status');
-  const button = document.getElementById('run');
+function currentChat(){
+  return conversations.find(c => c.id === currentId);
+}
+
+function createChat(tool){
+  const chat = {
+    id:makeId(),
+    title:'New chat',
+    tool:tool,
+    messages:[],
+    updated:Date.now()
+  };
+  conversations.unshift(chat);
+  currentId = chat.id;
+  selectedTool = tool;
+  saveConversations();
+  renderHistory();
+  renderChat();
+  updateToolSelection();
+  return chat;
+}
+
+function newChat(){
+  createChat(selectedTool);
+  $('prompt').focus();
+  $('sidebar').classList.remove('open');
+}
+
+function selectChat(id){
+  const chat = conversations.find(c => c.id === id);
+  if(!chat)return;
+  currentId = id;
+  selectedTool = chat.tool || 'AI Assistant';
+  updateToolSelection();
+  renderChat();
+  renderHistory();
+  $('sidebar').classList.remove('open');
+}
+
+function updateToolSelection(){
+  document.querySelectorAll('.tool').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.tool === selectedTool);
+  });
+  $('currentTool').textContent = '✦ ' + selectedTool;
+}
+
+function chooseTool(tool){
+  selectedTool = tool;
+  updateToolSelection();
+
+  let chat = currentChat();
+
+  if(!chat || chat.messages.length > 0){
+    createChat(tool);
+  }else{
+    chat.tool = tool;
+    saveConversations();
+  }
+
+  renderHistory();
+  renderChat();
+  $('sidebar').classList.remove('open');
+  $('prompt').focus();
+}
+
+function renderHistory(){
+  const list = $('historyList');
+  list.replaceChildren();
+
+  if(!conversations.length){
+    const empty = document.createElement('div');
+    empty.className = 'empty-history';
+    empty.textContent = 'Your conversations will appear here.';
+    list.appendChild(empty);
+    return;
+  }
+
+  conversations.forEach(chat=>{
+    const btn = document.createElement('button');
+    btn.className = 'history-item' + (chat.id === currentId ? ' active':'');
+    btn.textContent = chat.title || 'New chat';
+    btn.title = chat.title || 'New chat';
+    btn.addEventListener('click',()=>selectChat(chat.id));
+    list.appendChild(btn);
+  });
+}
+
+function showWelcome(){
+  $('welcome').style.display = 'flex';
+  $('messages').replaceChildren();
+}
+
+function renderChat(){
+  const chat = currentChat();
+  if(!chat){
+    showWelcome();
+    return;
+  }
+
+  $('currentTool').textContent = '✦ ' + (chat.tool || 'AI Assistant');
+
+  if(!chat.messages.length){
+    showWelcome();
+    return;
+  }
+
+  $('welcome').style.display = 'none';
+  $('messages').replaceChildren();
+
+  chat.messages.forEach((msg,index)=>{
+    addMessageElement(msg.role,msg.content,index);
+  });
+
+  scrollBottom();
+}
+
+function addMessageElement(role,content,index){
+  const wrapper = document.createElement('div');
+  wrapper.className = 'message ' + role;
+
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.textContent = role === 'user' ? 'You' : 'S';
+
+  const contentBox = document.createElement('div');
+  contentBox.style.minWidth = '0';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = content;
+
+  contentBox.appendChild(bubble);
+
+  if(role === 'assistant'){
+    const tools = document.createElement('div');
+    tools.className = 'message-tools';
+    const copy = document.createElement('button');
+    copy.className = 'copy-btn';
+    copy.textContent = 'Copy';
+    copy.addEventListener('click',async()=>{
+      try{
+        await navigator.clipboard.writeText(content);
+        copy.textContent = 'Copied';
+        setTimeout(()=>copy.textContent='Copy',1200);
+      }catch(e){copy.textContent='Copy unavailable'}
+    });
+    tools.appendChild(copy);
+    contentBox.appendChild(tools);
+  }
+
+  wrapper.appendChild(avatar);
+  wrapper.appendChild(contentBox);
+  $('messages').appendChild(wrapper);
+}
+
+function scrollBottom(){
+  const area = $('chatArea');
+  area.scrollTop = area.scrollHeight;
+}
+
+function setBusy(value){
+  busy = value;
+  $('send').disabled = value;
+  $('send').textContent = value ? '…' : '↑';
+  $('prompt').disabled = value;
+}
+
+async function sendMessage(){
+  if(busy)return;
+
+  const input = $('prompt');
   const message = input.value.trim();
-
-  if (!message) {
-    status.textContent = 'Please enter a message first.';
+  if(!message){
     input.focus();
     return;
   }
 
-  button.disabled = true;
-  button.textContent = 'Thinking...';
-  status.textContent = 'SUHAIL AI is preparing your answer...';
+  let chat = currentChat();
+  if(!chat){
+    chat = createChat(selectedTool);
+  }
 
-  try {
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message:
-          'You are SUHAIL AI. Your current tool is ' + selected + '. ' +
-          instructions[selected] +
-          '\n\nUser request: ' + message
-      })
+  if(!chat.messages.length){
+    chat.title = message.length > 38 ? message.slice(0,38) + '…' : message;
+  }
+
+  chat.tool = selectedTool;
+  chat.messages.push({role:'user',content:message});
+  chat.updated = Date.now();
+
+  input.value = '';
+  input.style.height = '42px';
+
+  saveConversations();
+  renderHistory();
+  renderChat();
+
+  const typing = document.createElement('div');
+  typing.className = 'message assistant typing';
+  typing.id = 'typing';
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.textContent = 'S';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = 'SUHAIL AI is thinking...';
+  typing.append(avatar,bubble);
+  $('messages').appendChild(typing);
+  scrollBottom();
+
+  setBusy(true);
+
+  try{
+    const history = chat.messages.slice(-20);
+    const context = history.map(m =>
+      (m.role === 'user' ? 'User: ' : 'Assistant: ') + m.content
+    ).join('\n\n');
+
+    const fullMessage =
+      'You are SUHAIL AI. The selected tool is ' + chat.tool + '. ' +
+      (toolInstructions[chat.tool] || toolInstructions['AI Assistant']) +
+      '\n\nContinue the conversation naturally, remembering the previous messages below.' +
+      '\n\nConversation:\n' + context +
+      '\n\nAssistant:';
+
+    const response = await fetch('/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:fullMessage})
     });
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || 'AI request failed.');
+    let data;
+    try{
+      data = await response.json();
+    }catch(e){
+      throw new Error('The server returned an invalid response.');
     }
 
-    if (!data.reply) {
+    if(!response.ok){
+      throw new Error(data.error || 'AI request failed. Please try again.');
+    }
+
+    if(!data.reply){
       throw new Error('The AI service returned no answer.');
     }
 
-    status.textContent = data.reply;
+    const answer = String(data.reply);
+    const typingElement = $('typing');
+    if(typingElement)typingElement.remove();
 
-  } catch (error) {
-    status.textContent = 'Connection error: ' + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Get started';
+    chat.messages.push({role:'assistant',content:answer});
+    chat.updated = Date.now();
+    conversations.sort((a,b)=>b.updated-a.updated);
+    saveConversations();
+    renderHistory();
+    renderChat();
+
+  }catch(error){
+    const typingElement = $('typing');
+    if(typingElement)typingElement.remove();
+
+    const errorMessage = 'Sorry, I could not connect: ' + error.message;
+    chat.messages.push({role:'assistant',content:errorMessage});
+    saveConversations();
+    renderChat();
+  }finally{
+    setBusy(false);
+    input.focus();
   }
-};
+}
+
+/* TOOL BUTTONS */
+document.querySelectorAll('.tool').forEach(btn=>{
+  btn.addEventListener('click',()=>chooseTool(btn.dataset.tool));
+});
+
+/* NEW CHAT */
+$('newChat').addEventListener('click',newChat);
+
+/* SEND BUTTON */
+$('send').addEventListener('click',sendMessage);
+
+/* ENTER TO SEND, SHIFT+ENTER FOR NEW LINE */
+$('prompt').addEventListener('keydown',e=>{
+  if(e.key === 'Enter' && !e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+/* AUTO GROW MESSAGE BOX */
+$('prompt').addEventListener('input',()=>{
+  const input = $('prompt');
+  input.style.height = '42px';
+  input.style.height = Math.min(input.scrollHeight,180) + 'px';
+});
+
+/* SUGGESTIONS */
+document.querySelectorAll('.suggestion').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    $('prompt').value = btn.dataset.prompt;
+    $('prompt').focus();
+    $('prompt').dispatchEvent(new Event('input'));
+  });
+});
+
+/* MOBILE SIDEBAR */
+$('mobileMenu').addEventListener('click',()=>{
+  $('sidebar').classList.toggle('open');
+});
+
+/* INITIAL LOAD */
+if(conversations.length){
+  conversations.sort((a,b)=>b.updated-a.updated);
+  currentId = conversations[0].id;
+  selectedTool = conversations[0].tool || 'AI Assistant';
+  updateToolSelection();
+  renderHistory();
+  renderChat();
+}else{
+  renderHistory();
+  showWelcome();
+}
 </script>
 </body>
 </html>
